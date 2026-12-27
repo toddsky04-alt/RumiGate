@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rumigate"
+version = "1.0.0"
+description = "[Research Paper + Tool] RumiGate: Verification-Gated Monotonic Rumination for Boosting Lower-Tier AI Models (Formal Bounds, Benchmarks, Zero-Dep Python CLI & MCP)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "RumiGate Contributors" }]
+keywords = [
+    "llm",
+    "test-time-compute",
+    "self-correction",
+    "rumination",
+    "self-reflection",
+    "small-language-models",
+    "verification",
+    "ai-agents",
+    "mcp",
+    "research-paper",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+paper = ["matplotlib>=3.8", "numpy>=1.26"]
+
+[project.scripts]
+rumigate = "rumigate.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/toddsky04-alt/RumiGate"
+Repository = "https://github.com/toddsky04-alt/RumiGate"
+Issues = "https://github.com/toddsky04-alt/RumiGate/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
